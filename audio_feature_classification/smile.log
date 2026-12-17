@@ -1,0 +1,8 @@
+[ 11.12.2026 - 12:32:20 ]
+    (MSG) [2] in SMILExtract : openSMILE starting!
+[ 11.12.2026 - 12:32:20 ]
+    (MSG) [2] in SMILExtract : config file is: C:\Users\23069\Desktop\NeuralNetworksData\NeuralNetworksData\opensmile-2.3.0\opensmile-2.3.0\config\emobase.conf
+[ 11.12.2026 - 12:32:20 ]
+    (MSG) [2] in cComponentManager : successfully registered 95 component types.
+[ 11.12.2026 - 12:32:20 ]
+    (ERROR) [1] in cWaveSource : failed to open input file 'C:\opensmile_test_temp\audio.wav'
