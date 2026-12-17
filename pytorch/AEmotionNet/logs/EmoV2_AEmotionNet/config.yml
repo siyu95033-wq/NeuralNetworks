@@ -1,0 +1,98 @@
+dataset:
+  train:
+    local:
+      data_root: C:\Users\23069\Desktop\NeuralNetworksData\NeuralNetworksData\data\OMGEmotionChallenge\omg_TrainVideos\frames
+      file_list: C:\Users\23069\Desktop\NeuralNetworksData\NeuralNetworksData\data\OMGEmotionChallenge\omg_TrainVideos\train_data_with_landmarks.txt
+  valid:
+    local:
+      data_root: C:\Users\23069\Desktop\NeuralNetworksData\NeuralNetworksData\data\OMGEmotionChallenge\omg_ValidVideos\frames
+      file_list: C:\Users\23069\Desktop\NeuralNetworksData\NeuralNetworksData\data\OMGEmotionChallenge\omg_ValidVideos\valid_data_with_landmarks.txt
+
+seed: 1234
+
+net:
+  type: STPNet
+  depth: 18
+  softmax_size: 2
+  fine_tune: no
+
+parser:
+  max_num_clips: 0       # 测试代码是否跑通时设为 5，跑通后请改为 0 加载全量
+  max_num_samples: 0    # 每个视频抽取最多 10 帧进行测试，跑通后改为 0
+
+preproc:
+  audio:
+    type: mel
+    max_wave_value: 32768
+    sampling_rate: 22050
+    sfft:
+      filter_length: 1024
+      hop_length: 256
+      win_length: 1024
+    mel:
+      n_mel_channels: 80
+      mel_fmin: 0
+      mel_fmax: None
+
+sampler:
+  samples_is_randomize: no
+  step_size_for_samples: 2
+
+train_batcher:
+  batch: 16               # 为了不爆显存，调试时可以调小
+  queue_size: 5
+  disk_reader_process_num: 1
+
+valid_batcher:
+  batch: 16
+  queue_size: 5
+  disk_reader_process_num: 1
+
+batch_proc:
+  use_pin_memory: yes
+  use_async: yes
+
+opt:
+  type: SGD
+  lr: 0.001              # 降低初始学习率防止梯度爆炸
+  momentum: 0.2
+  weight_decay: 5.e-4
+
+lr_scheduler:
+  type: SGDR
+  gamma: 0.01
+  use_linear_decay: yes
+  scale_lr: [1., 1]
+  scale_lr_fc: [1., 1]
+
+train:
+  cuda_device: 0
+  step_size: 100
+  step_print: 50
+  epoch_size: 4400
+  max_iter: 4400         # 调试时设小一点，跑通后改为 10000000
+  validate_iter: 100
+  snapshot_iter: 4400
+  experiment_name: 'EmoV2_AEmotionNet'
+
+losses:
+  MSE:
+    w: 1.
+
+ini_net:
+  local: ""
+
+logging:
+  log_dir:
+    local: C:/Users/23069/Desktop/NeuralNetworks-main/NeuralNetworks-main/pytorch/AEmotionNet/logs
+  tb_log_dir:
+    local: C:/Users/23069/Desktop/NeuralNetworks-main/NeuralNetworks-main/pytorch/AEmotionNet/logs
+  snapshot_dir:
+    local: C:/Users/23069/Desktop/NeuralNetworks-main/NeuralNetworks-main/pytorch/AEmotionNet/logs
+
+test:
+  dataset:
+    data_root: C:\Users\23069\Desktop\NeuralNetworksData\NeuralNetworksData\data\OMGEmotionChallenge\omg_ValidVideos\frames
+    test_file_list: C:\Users\23069\Desktop\NeuralNetworksData\NeuralNetworksData\data\OMGEmotionChallenge\omg_ValidVideos\valid_data_with_landmarks.txt
+  cuda_device: 0
+  file_model: C:/Users/23069/Desktop/NeuralNetworks-main/NeuralNetworks-main/pytorch/AEmotionNet/logs/EmoV2_AEmotionNet/EmoV2_AEmotionNet_iter_500.model
